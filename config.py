@@ -25,7 +25,7 @@ FILES = {
 # 3. Embedding Model (Can Change)
 # ==============================================================================
 LOCAL_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-
+# LOCAL_EMBEDDING_MODEL = "intfloat/multilingual-e5-base"
 def get_embeddings():
     print(colored(f"🔄 Loading Local Embedding Model: {LOCAL_EMBEDDING_MODEL}...", "cyan"))
     return HuggingFaceEmbeddings(model_name=LOCAL_EMBEDDING_MODEL)

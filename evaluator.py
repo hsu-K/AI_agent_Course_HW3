@@ -13,7 +13,7 @@ from langgraph_agent import run_graph_agent, run_legacy_agent
 from config import get_llm
 from langchain_core.prompts import ChatPromptTemplate
 
-TEST_MODE = "LEGACY" # Options: "GRAPH" or "LEGACY"
+TEST_MODE = "GRAPH" # Options: "GRAPH" or "LEGACY"
 
 class DualLogger:
     def __init__(self, filename="evaluation_log.txt"):
@@ -125,11 +125,10 @@ TEST_CASES = [
     },
     {
         "name": "Test C2 [Eng]: Gross Margin Analysis",
-        "question": "Which company had a higher Total Gross Margin percentage in 2024, Apple or Tesla? Please provide the approximate percentages.",
+        "question": "Which company had a higher Total Gross Margin percentages in 2024, Apple or Tesla? Please provide the approximate percentages.",
         "must_contain": ["Apple", "Tesla", "46", "18", "Apple"],
         "forbidden": []
     },
-
     {
         "name": "Test D1 [Eng]: Apple Services Cost",
         "question": "According to the Consolidated Statements of Operations, what was Apple's 'Cost of sales' specifically for 'Services' in 2024?",

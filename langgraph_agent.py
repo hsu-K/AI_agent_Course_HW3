@@ -129,8 +129,9 @@ def generate_node(state: AgentState):
     
     prompt = ChatPromptTemplate.from_messages([
         ("system", "You are a financial analyst. Use the provided context to answer the question. \n"
-                   "If the context doesn't contain the answer, say you don't know. \n"
-                   "ALWAYS cite the source in brackets (e.g., [Source: Apple]).\n\nContext:\n{context}"),
+        "you ALWAYS think the question in English and the answer should be in English. \n"
+        "If the context doesn't contain the answer, say you don't know, the report not mention it. \n"
+        "ALWAYS cite the source in brackets (e.g., [Source: Apple]).\n\nContext:\n{context}"),
         ("human", "{question}"),
     ])
     
@@ -220,20 +221,20 @@ def run_legacy_agent(question: str):
 {tools}
 
 Use the following format:
-
-Question: the input question you must answer
-Thought: you should always think about what to do
-Action: the action to take, should be one of [{tool_names}]
-Action Input: the input to the action
-Observation: the result of the action
-... (this Thought/Action/Action Input/Observation can repeat N times)
-Thought: I now know the final answer
-Final Answer: the final answer to the original input question
+    Question: the input question you must answer
+    Thought: you should always think about what to do
+    Action: the action to take, should be one of [{tool_names}]
+    Action Input: the input to the action
+    Observation: the result of the action
+    ... (this Thought/Action/Action Input/Observation can repeat N times)
+    Thought: I now know the final answer
+    Final Answer: the final answer to the original input question, ALWAYS in English
 
 Begin!
 
 Question: {input}
-Thought: {agent_scratchpad}"""
+Thought:{agent_scratchpad}
+"""
 
     prompt = PromptTemplate.from_template(template)
     prompt = prompt.partial(
